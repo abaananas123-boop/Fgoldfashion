@@ -1,0 +1,572 @@
+{
+  "entities": {
+    "Product": {
+      "title": "Product",
+      "description": "Catalog product across all store departments sold in PKR.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "subtitle": { "type": "string", "maxLength": 200 },
+        "category": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "subcategory": { "type": "string", "maxLength": 60 },
+        "price": { "type": "number" },
+        "volume": { "type": "string", "maxLength": 60 },
+        "stockQuantity": { "type": "number" },
+        "statusNote": { "type": "string", "maxLength": 60 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "videoUrl": { "type": "string", "maxLength": 2000 },
+        "mediaGallery": { "type": "array" },
+        "description": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "skinTypes": { "type": "string", "maxLength": 200 },
+        "finish": { "type": "string", "maxLength": 200 },
+        "keyActives": { "type": "array" },
+        "fullIngredients": { "type": "string", "maxLength": 2000 },
+        "howToUse": { "type": "string", "maxLength": 1000 },
+        "variants": { "type": "array" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "name",
+        "subtitle",
+        "category",
+        "price",
+        "volume",
+        "imageUrl",
+        "description",
+        "skinTypes",
+        "finish",
+        "keyActives",
+        "fullIngredients",
+        "howToUse",
+        "variants",
+        "updatedAt"
+      ]
+    },
+    "SiteConfig": {
+      "title": "SiteConfig",
+      "description": "Front-page editorial content, PKR checkout rules, WhatsApp number, Google Review link, SEO metadata, team members, and social media accounts managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "minLength": 1, "maxLength": 100 },
+        "footerTagline": { "type": "string", "maxLength": 300 },
+        "accentColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "headerBackgroundImage": { "type": "string", "maxLength": 250000 },
+        "headerTextTheme": { "type": "string", "enum": ["dark", "light"] },
+        "navLabels": { "type": "object" },
+        "categories": { "type": "array" },
+        "subcategories": { "type": "object" },
+        "hero": { "type": "object" },
+        "hero3dShowcase": { "type": "object" },
+        "catalogSection": { "type": "object" },
+        "featuresSection": { "type": "object" },
+        "philosophy": { "type": "object" },
+        "checkout": { "type": "object" },
+        "socialLinks": { "type": "object" },
+        "seo": { "type": "object" },
+        "teamMembers": { "type": "array" },
+        "customBoxes": { "type": "array" },
+        "customLinks": { "type": "array" },
+        "homeSliders": { "type": "array" },
+        "customSections": { "type": "array" },
+        "homeTheme": { "type": "object" },
+        "visibility": { "type": "object" },
+        "homeLayout": { "type": "object" },
+        "pwaApp": { "$ref": "#/entities/PwaAppConfig" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "storeName",
+        "footerTagline",
+        "accentColor",
+        "navLabels",
+        "hero",
+        "catalogSection",
+        "philosophy",
+        "checkout",
+        "socialLinks",
+        "updatedAt"
+      ]
+    },
+    "PwaAppConfig": {
+      "title": "PwaAppConfig",
+      "description": "Installable Progressive Web App (PWA) branding including app name, home-screen short name, custom icon logo, and theme/splash colors.",
+      "type": "object",
+      "properties": {
+        "appName": { "type": "string", "minLength": 1, "maxLength": 60 },
+        "shortName": { "type": "string", "minLength": 1, "maxLength": 12 },
+        "logoUrl": { "type": "string", "maxLength": 350000 },
+        "themeColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 },
+        "backgroundColor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$", "maxLength": 7 }
+      },
+      "required": ["appName", "shortName", "logoUrl", "themeColor", "backgroundColor"]
+    },
+    "OrderRecord": {
+      "title": "OrderRecord",
+      "description": "Customer purchase order with PKR totals and delivery details.",
+      "type": "object",
+      "properties": {
+        "orderNumber": { "type": "string", "minLength": 3, "maxLength": 32 },
+        "createdAt": { "type": "string", "maxLength": 40 },
+        "createdTimestamp": { "type": "string", "format": "date-time" },
+        "status": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "shippingCost": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["wallet", "card", "cod"] },
+        "shipping": { "type": "object" },
+        "orderNote": { "type": "string", "maxLength": 300 },
+        "customerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" }
+      },
+      "required": [
+        "orderNumber",
+        "createdAt",
+        "createdTimestamp",
+        "status",
+        "items",
+        "subtotal",
+        "discount",
+        "shippingCost",
+        "total",
+        "paymentMethod",
+        "shipping"
+      ]
+    },
+    "Subscriber": {
+      "title": "Subscriber",
+      "description": "Newsletter email subscriber collected from the storefront footer.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 160,
+          "pattern": "^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$"
+        },
+        "source": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "subscribedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "source", "subscribedAt"]
+    },
+    "MediaAsset": {
+      "title": "MediaAsset",
+      "description": "Reusable product photo or video uploaded to the store manager media library.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "url": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 350000
+        },
+        "mediaKind": {
+          "type": "string",
+          "enum": ["image", "video"]
+        },
+        "categoryTag": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "title", "url", "mediaKind", "categoryTag", "createdAt", "updatedAt"]
+    },
+    "Hero3DShowcase": {
+      "title": "Hero3DShowcase",
+      "description": "Hero interactive 3D showcase carousel configuration, custom slide items, lighting intensity, shadow depth, texts, and box appearance managed by the store admin.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "eyebrow": { "type": "string", "maxLength": 80 },
+        "heading": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 300 },
+        "helperText": { "type": "string", "maxLength": 160 },
+        "mode": { "type": "string", "enum": ["auto-products", "custom"] },
+        "frameStyle": { "type": "string", "enum": ["gold", "frameless", "obsidian", "silver"] },
+        "aspectShape": { "type": "string", "enum": ["portrait", "square", "landscape"] },
+        "depthLevel": { "type": "string", "enum": ["subtle", "medium", "bold"] },
+        "boxTheme": { "type": "string", "enum": ["transparent", "ivory", "warm", "obsidian", "gold"] },
+        "customBgColor": { "type": "string", "maxLength": 30 },
+        "customTextColor": { "type": "string", "maxLength": 30 },
+        "customBorderColor": { "type": "string", "maxLength": 30 },
+        "autoPlay": { "type": "boolean" },
+        "intervalSeconds": { "type": "number" },
+        "lightingIntensity": { "type": "number" },
+        "shadowDepth": { "type": "number" },
+        "showCaptions": { "type": "boolean" },
+        "showSubtitle": { "type": "boolean" },
+        "showCounter": { "type": "boolean" },
+        "showArrows": { "type": "boolean" },
+        "showStepper": { "type": "boolean" },
+        "showHelperText": { "type": "boolean" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["mode", "frameStyle", "aspectShape", "depthLevel", "autoPlay", "items"]
+    },
+    "HeroHighlightSlider": {
+      "title": "HeroHighlightSlider",
+      "description": "Customizable highlight picture and product slider rendered below the Highlight Boxes strip, managed exclusively by the store admin.",
+      "type": "object",
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "eyebrow": { "type": "string", "maxLength": 80 },
+        "heading": { "type": "string", "maxLength": 140 },
+        "description": { "type": "string", "maxLength": 300 },
+        "layout": { "type": "string", "enum": ["carousel", "spotlight", "compact"] },
+        "aspectShape": { "type": "string", "enum": ["portrait", "square", "landscape", "wide"] },
+        "boxTheme": { "type": "string", "enum": ["ivory", "warm", "obsidian", "gold"] },
+        "customBgColor": { "type": "string", "maxLength": 30 },
+        "customTextColor": { "type": "string", "maxLength": 30 },
+        "customBorderColor": { "type": "string", "maxLength": 30 },
+        "autoPlay": { "type": "boolean" },
+        "intervalSeconds": { "type": "number" },
+        "showCaptions": { "type": "boolean" },
+        "showArrows": { "type": "boolean" },
+        "items": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "enabled",
+        "eyebrow",
+        "heading",
+        "layout",
+        "aspectShape",
+        "boxTheme",
+        "autoPlay",
+        "intervalSeconds",
+        "showCaptions",
+        "showArrows",
+        "items",
+        "updatedAt"
+      ]
+    },
+    "PublicMediaAsset": {
+      "title": "PublicMediaAsset",
+      "description": "Compressed image or short video persisted in Firestore so storefront media renders reliably across deployments and external app links.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "dataUrl": {
+          "type": "string",
+          "minLength": 15,
+          "maxLength": 750000
+        },
+        "mediaKind": {
+          "type": "string",
+          "enum": ["image", "video", "audio"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "dataUrl", "mediaKind", "createdAt", "updatedAt"]
+    },
+    "OrderTracking": {
+      "title": "OrderTracking",
+      "description": "PII-free public order tracking projection keyed by exact Order Number (get-by-ID only; no customer name, phone, email, or street address stored).",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "status": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "courierName": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "trackingNumber": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "trackingUrl": { "type": "string", "minLength": 8, "maxLength": 300 },
+        "estimatedDelivery": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "destinationCity": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "itemCount": { "type": "number", "minimum": 1, "maximum": 500 },
+        "orderDateLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "updatedAtLabel": { "type": "string", "minLength": 3, "maxLength": 60 },
+        "events": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 25
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "orderNumber",
+        "status",
+        "destinationCity",
+        "itemCount",
+        "orderDateLabel",
+        "updatedAtLabel",
+        "events",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProductReview": {
+      "title": "ProductReview",
+      "description": "Customer review with optional compressed photo feedback; public submissions default to pending and require admin approval before display.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "authorName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "rating": { "type": "number", "minimum": 1, "maximum": 5 },
+        "comment": { "type": "string", "minLength": 5, "maxLength": 600 },
+        "fitNote": { "type": "string", "maxLength": 80 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "status": { "type": "string", "enum": ["pending", "approved"] },
+        "createdAtLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "productId",
+        "productName",
+        "authorName",
+        "rating",
+        "comment",
+        "status",
+        "createdAtLabel",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "RestockRequest": {
+      "title": "RestockRequest",
+      "description": "Customer WhatsApp/email notification request for sold-out products; public creation only, reads/deletes restricted strictly to admin.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "productName": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "variantName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "contact": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "createdAtLabel": { "type": "string", "minLength": 3, "maxLength": 40 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "id",
+        "productId",
+        "productName",
+        "variantName",
+        "contact",
+        "createdAtLabel",
+        "createdAt"
+      ]
+    },
+    "CustomerProfile": {
+      "title": "CustomerProfile",
+      "description": "Private customer account profile containing only that signed-in customer's verified email, display name, delivery address, and store follow preference.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 3, "maxLength": 160 },
+        "displayName": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 32 },
+        "defaultAddress": { "type": "string", "maxLength": 300 },
+        "defaultCity": { "type": "string", "maxLength": 80 },
+        "defaultPostalCode": { "type": "string", "maxLength": 20 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "followedStore": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "displayName", "createdAt", "updatedAt"]
+    },
+    "StoreReel": {
+      "title": "StoreReel",
+      "description": "Admin-published TikTok/Instagram-style vertical video reel. Only reels specifically published by the verified store admin are visible for customers to watch.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "caption": { "type": "string", "maxLength": 400 },
+        "videoUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "posterUrl": { "type": "string", "maxLength": 350000 },
+        "category": { "type": "string", "maxLength": 60 },
+        "productId": { "type": "string", "maxLength": 128 },
+        "published": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "videoUrl", "published", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "FavoriteSound": {
+      "title": "FavoriteSound",
+      "description": "Admin-saved favorite TikTok songs and extracted/uploaded audio tracks for quick one-tap reuse in the Reels Video Studio.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 140 },
+        "artist": { "type": "string", "maxLength": 120 },
+        "audioUrl": { "type": "string", "minLength": 1, "maxLength": 350000 },
+        "sourceType": { "type": "string", "enum": ["tiktok-link", "tiktok-video", "custom-upload", "preset"] },
+        "sourceUrl": { "type": "string", "maxLength": 500 },
+        "coverUrl": { "type": "string", "maxLength": 350000 },
+        "durationSec": { "type": "number" },
+        "isFavorite": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "artist", "audioUrl", "sourceType", "isFavorite", "createdAt", "updatedAt"]
+    },
+    "StoreShortLink": {
+      "title": "StoreShortLink",
+      "description": "Compact storefront short link codes and cached short URLs used in Share Store controls to open the webapp directly.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 2, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "targetPath": { "type": "string", "minLength": 1, "maxLength": 300, "pattern": "^\\/(?:[^\\/].*)?$" },
+        "externalShortUrl": { "type": "string", "maxLength": 120 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "label", "targetPath", "createdAt", "updatedAt"]
+    },
+    "AdminAccessRule": {
+      "title": "AdminAccessRule",
+      "description": "Delegated administrator Google accounts and task-specific permissions managed exclusively by the Owner Admin.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "label": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "active": { "type": "boolean" },
+        "permissions": {
+          "type": "object",
+          "properties": {
+            "manageProducts": { "type": "boolean" },
+            "manageOrders": { "type": "boolean" },
+            "manageReels": { "type": "boolean" },
+            "manageMedia": { "type": "boolean" },
+            "manageSettings": { "type": "boolean" },
+            "managePush": { "type": "boolean" },
+            "manageSecurity": { "type": "boolean" },
+            "manageSeoAndSocial": { "type": "boolean" },
+            "viewStatistics": { "type": "boolean" }
+          },
+          "required": [
+            "manageProducts",
+            "manageOrders",
+            "manageReels",
+            "manageMedia",
+            "manageSettings",
+            "managePush",
+            "manageSecurity",
+            "manageSeoAndSocial",
+            "viewStatistics"
+          ]
+        },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "label", "active", "permissions", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/products/{productId}": {
+      "schema": { "$ref": "#/entities/Product" },
+      "description": "Publicly readable catalog products; creates, updates, and deletes strictly restricted to the Owner Admin or verified Catalog/Orders/Reels Manager."
+    },
+    "/settings/siteConfig": {
+      "schema": { "$ref": "#/entities/SiteConfig" },
+      "description": "Publicly readable storefront configuration and social links; writes strictly restricted to the Owner Admin."
+    },
+    "/settings/hero3dShowcase": {
+      "schema": { "$ref": "#/entities/Hero3DShowcase" },
+      "description": "Publicly readable Hero 3D showcase carousel & lighting settings; writes strictly restricted to the Owner Admin."
+    },
+    "/settings/heroHighlightSlider": {
+      "schema": { "$ref": "#/entities/HeroHighlightSlider" },
+      "description": "Publicly readable Highlight picture and product slider rendered below the Highlight Boxes strip; writes strictly restricted to the Owner Admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderRecord" },
+      "description": "Customer orders containing shipping PII; creation allowed with strict schema validation, reads & status management restricted to the owning signed-in customer, Owner Admin, or verified Catalog/Orders Manager (deletes restricted to Owner Admin), and owning customer updates strictly limited to cancelling non-delivered orders."
+    },
+    "/customerProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/CustomerProfile" },
+      "description": "Strictly private per-customer profile, saved email details, and default shipping address; accessible and deletable only by the matching signed-in user or Owner Admin."
+    },
+    "/orderTracking/{orderId}": {
+      "schema": { "$ref": "#/entities/OrderTracking" },
+      "description": "Zero-PII order tracking projection readable strictly by exact Order ID (`get` only; `list` and tracking updates restricted to Owner Admin or Catalog/Orders Manager; deletes restricted to Owner Admin; customer updates restricted to cancelling non-delivered orders)."
+    },
+    "/reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/ProductReview" },
+      "description": "Customer product reviews with photo support; only approved reviews are publicly readable, while moderation/deletion/listing all reviews is strictly Owner Admin-only."
+    },
+    "/restockRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/RestockRequest" },
+      "description": "Restock notification requests containing customer phone/email PII; public create-only, read/list/delete strictly Owner Admin-only."
+    },
+    "/subscribers/{subscriberId}": {
+      "schema": { "$ref": "#/entities/Subscriber" },
+      "description": "Newsletter subscriber emails containing customer PII; public creation allowed with strict email and server-timestamp validation, reads and deletes restricted strictly to the Owner Admin."
+    },
+    "/mediaLibrary/{mediaId}": {
+      "schema": { "$ref": "#/entities/MediaAsset" },
+      "description": "Manager-only reusable gallery of uploaded product & reel photos and videos (Owner Admin & Catalog/Reels Manager)."
+    },
+    "/publicMedia/{mediaId}": {
+      "schema": { "$ref": "#/entities/PublicMediaAsset" },
+      "description": "Publicly readable (get-by-ID only) cloud-persisted storefront photos and short videos; writes/listing/deletes restricted strictly to the Owner Admin or Catalog/Reels Manager."
+    },
+    "/reels/{reelId}": {
+      "schema": { "$ref": "#/entities/StoreReel" },
+      "description": "Store Reels specifically uploaded and published by the Owner Admin or Reels Manager for customers to watch; unpublished drafts and all creates/updates/deletes are strictly restricted to those authorized admins."
+    },
+    "/favoriteSounds/{soundId}": {
+      "schema": { "$ref": "#/entities/FavoriteSound" },
+      "description": "Store manager's saved TikTok favorite songs and custom audio tracks; strictly Owner Admin or Reels Manager read and write."
+    },
+    "/shortLinks/{code}": {
+      "schema": { "$ref": "#/entities/StoreShortLink" },
+      "description": "Short storefront links (public get-by-code for Share Store and /s/:code redirects; list/create/update/delete restricted to Owner Admin or Push/Settings delegated admins)."
+    },
+    "/adminAccess/{adminEmail}": {
+      "schema": { "$ref": "#/entities/AdminAccessRule" },
+      "description": "Granular task permissions for delegated store administrators managed exclusively by the Owner Admin."
+    }
+  }
+}

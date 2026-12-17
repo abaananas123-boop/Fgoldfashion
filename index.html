@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#6D2932" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="F. Gold" />
+    <link rel="manifest" href="/manifest.webmanifest" crossorigin="use-credentials" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="alternate icon" href="/favicon.ico" />
+    <script>
+      try {
+        if (window.localStorage && window.localStorage.getItem('fgold_color_mode') === 'dark') {
+          document.documentElement.dataset.colorMode = 'dark';
+          document.documentElement.classList.add('dark');
+        }
+      } catch {}
+      if (typeof window !== 'undefined' && !window.__fgoldEarlyPromptBound) {
+        window.__fgoldEarlyPromptBound = true;
+        window.addEventListener('beforeinstallprompt', function (event) {
+          event.preventDefault();
+          window.__fgoldDeferredInstallPrompt = event;
+          window.dispatchEvent(new Event('fgold:installprompt-ready'));
+        });
+        window.addEventListener('appinstalled', function () {
+          window.__fgoldDeferredInstallPrompt = null;
+        });
+      }
+    </script>
+    <title>F. Gold &amp; Fashion (fgoldfashion.ai) — Boutique, Jewellery &amp; Lifestyle Store</title>
+    <meta
+      name="description"
+      content="Shop F. Gold &amp; Fashion (fgoldfashion.ai) in PKR: boutique handbags, artificial jewellery, eastern &amp; western dresses, baby garments, fragrance, and cosmetics."
+    />
+    <meta
+      name="keywords"
+      content="fgoldfashion.ai, fgoldfashion, F. Gold &amp; Fashion, department store Pakistan, boutique handbags, artificial jewellery, kundan jewellery, eastern wear, western dresses, baby garments, fragrance, cosmetics PKR"
+    />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="F. Gold &amp; Fashion" />
+    <meta property="og:title" content="F. Gold &amp; Fashion (fgoldfashion.ai) — Boutique, Jewellery &amp; Lifestyle Store" />
+    <meta
+      property="og:description"
+      content="Shop F. Gold &amp; Fashion (fgoldfashion.ai) in PKR: boutique handbags, artificial jewellery, eastern &amp; western dresses, baby garments, fragrance, and cosmetics."
+    />
+    <meta property="og:image" content="/api/pwa/icon/512.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="F. Gold &amp; Fashion (fgoldfashion.ai) — Boutique, Jewellery &amp; Lifestyle Store" />
+    <meta
+      name="twitter:description"
+      content="Shop F. Gold &amp; Fashion (fgoldfashion.ai) in PKR: boutique handbags, artificial jewellery, eastern &amp; western dresses, baby garments, fragrance, and cosmetics."
+    />
+    <meta name="twitter:image" content="/api/pwa/icon/512.png" />
+    <script type="application/ld+json" id="store-jsonld">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "name": "F. Gold & Fashion",
+            "alternateName": ["fgoldfashion.ai", "fgoldfashion", "F. Gold & Fashion", "fgold"],
+            "description": "Shop F. Gold & Fashion (fgoldfashion.ai) in PKR: boutique handbags, artificial jewellery, eastern & western dresses, baby garments, fragrance, and cosmetics."
+          },
+          {
+            "@type": "Store",
+            "name": "F. Gold & Fashion",
+            "alternateName": ["fgoldfashion.ai", "fgoldfashion"],
+            "description": "Shop all departments in PKR at F. Gold & Fashion: boutique handbags, artificial jewellery, eastern & western dresses, baby garments, fragrance, and cosmetics.",
+            "currenciesAccepted": "PKR",
+            "paymentAccepted": "Cash on Delivery, JazzCash, Easypaisa, Credit Card",
+            "priceRange": "Rs. 5,800 - Rs. 28,500"
+          }
+        ]
+      }
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      />
+    </noscript>
+    <style>
+      #fgold-boot-shell{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#F7F8FB;color:#0F172A;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+      .fgold-boot-card{width:100%;max-width:340px;background:#fff;border:1px solid #E4E4E0;border-radius:20px;padding:26px 22px;text-align:center;box-shadow:0 10px 28px rgba(15,23,42,0.06)}
+      .fgold-boot-logo{width:56px;height:56px;border-radius:14px;object-fit:contain;margin:0 auto 12px;display:block;border:1px solid #E4E4E0;background:#fff;padding:4px}
+      .fgold-boot-spin{width:24px;height:24px;border:3px solid #FCE7F3;border-top-color:#BE185D;border-radius:9999px;margin:0 auto 14px;animation:fgoldSpin .8s linear infinite}
+      @keyframes fgoldSpin{to{transform:rotate(360deg)}}
+      .fgold-boot-title{margin:0 0 6px;font-size:18px;font-weight:700;color:#0F172A}
+      .fgold-boot-msg{margin:0 0 14px;font-size:13px;line-height:1.45;color:#475569}
+      .fgold-boot-btn{display:none;width:100%;height:40px;border:none;border-radius:12px;background:#0F172A;color:#fff;font-size:13px;font-weight:600;cursor:pointer}
+    </style>
+  </head>
+  <body class="bg-[#F7F8FB] text-[#0F172A] antialiased selection:bg-[#BE185D]/15 selection:text-[#0F172A]">
+    <div id="root">
+      <div id="fgold-boot-shell" role="status" aria-live="polite">
+        <div class="fgold-boot-card">
+          <img class="fgold-boot-logo" src="/app-logo.png" alt="F. Gold &amp; Fashion" />
+          <div class="fgold-boot-spin" aria-hidden="true"></div>
+          <h1 class="fgold-boot-title">F. Gold &amp; Fashion</h1>
+          <p id="fgold-boot-status" class="fgold-boot-msg">Loading storefront...</p>
+          <button id="fgold-boot-retry" class="fgold-boot-btn" type="button">Reload Storefront</button>
+        </div>
+      </div>
+    </div>
+    <noscript>
+      <main>
+        <h1>F. Gold &amp; Fashion (fgoldfashion.ai)</h1>
+        <p>Official multi-department online store in Pakistan for boutique handbags, artificial jewellery, bridal &amp; party wear, eastern and western dresses, kids garments, fragrances, and botanical skincare.</p>
+      </main>
+    </noscript>
+    <script>
+      (function () {
+        if (typeof window === 'undefined') return;
+        window.__fgoldMounted = false;
+        var recovering = false;
+        var pollTimer = null;
+
+        function setStatus(msg, showBtn) {
+          var statusEl = document.getElementById('fgold-boot-status');
+          var btnEl = document.getElementById('fgold-boot-retry');
+          if (statusEl) statusEl.textContent = msg;
+          if (btnEl) {
+            btnEl.style.display = showBtn ? 'inline-block' : 'none';
+            if (!btnEl.__bound) {
+              btnEl.__bound = true;
+              btnEl.addEventListener('click', function () {
+                window.location.reload();
+              });
+            }
+          }
+        }
+
+        function canAutoReload() {
+          try {
+            var now = Date.now();
+            var raw = window.sessionStorage.getItem('fgold_boot_retries');
+            var arr = raw ? JSON.parse(raw) : [];
+            arr = Array.isArray(arr) ? arr.filter(function (t) { return typeof t === 'number' && now - t < 45000; }) : [];
+            if (arr.length >= 3) return false;
+            arr.push(now);
+            window.sessionStorage.setItem('fgold_boot_retries', JSON.stringify(arr));
+            return true;
+          } catch {
+            return true;
+          }
+        }
+
+        function startRecovery(reason) {
+          if (window.__fgoldMounted || recovering) return;
+          recovering = true;
+          setStatus(
+            reason || 'Connecting to storefront...',
+            true
+          );
+
+          function checkServer() {
+            if (window.__fgoldMounted) {
+              if (pollTimer) clearInterval(pollTimer);
+              return;
+            }
+            if (typeof navigator !== 'undefined' && navigator.onLine === false) {
+              setStatus('You appear to be offline. Waiting for internet connection...', true);
+              return;
+            }
+            fetch('/api/app-ready?_=' + Date.now(), {
+              cache: 'no-store',
+              credentials: 'same-origin',
+            })
+              .then(function (r) {
+                if (r.redirected && r.url && r.url.indexOf('__cookie_check') !== -1) {
+                  window.location.replace(r.url);
+                  return;
+                }
+                var ct = (r.headers.get('content-type') || '').toLowerCase();
+                if (r.ok && ct.indexOf('application/json') !== -1) {
+                  return r.json().then(function (d) {
+                    if (d && d.ok && d.ready && !window.__fgoldMounted) {
+                      if (pollTimer) clearInterval(pollTimer);
+                      if (canAutoReload()) {
+                        window.location.reload();
+                      } else {
+                        setStatus('Storefront is ready! Tap below to open.', true);
+                      }
+                    }
+                  });
+                }
+              })
+              .catch(function () {});
+          }
+
+          checkServer();
+          pollTimer = setInterval(checkServer, 2000);
+        }
+
+        window.addEventListener(
+          'error',
+          function (e) {
+            if (window.__fgoldMounted) return;
+            var target = e && e.target;
+            if (target && target.tagName === 'SCRIPT') {
+              startRecovery('Store server is starting up. Reconnecting automatically...');
+            }
+          },
+          true
+        );
+
+        // Give slow mobile connections plenty of time to finish downloading without interrupting them
+        setTimeout(function () {
+          if (!window.__fgoldMounted && !recovering) {
+            setStatus('Taking a bit longer than usual on this network. Still loading...', true);
+          }
+        }, 16000);
+      })();
+    </script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
